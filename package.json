@@ -1,0 +1,95 @@
+{
+  "name": "bonn-hpc-slurm",
+  "displayName": "Bonn HPC SLURM",
+  "description": "Monitors SLURM partitions, nodes, GPUs, and user jobs on the University of Bonn HPC cluster (Bender/Marvin) over Remote-SSH without background polling.",
+  "version": "0.0.1",
+  "publisher": "bonn-hpc",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bonn-hpc/bonn-hpc-slurm"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "typescript": "^5.3.3"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bonn-hpc",
+          "title": "HPC SLURM",
+          "icon": "media/hpc-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "bonn-hpc": [
+        {
+          "id": "bonnHpcTree",
+          "name": "Cluster & Jobs"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "bonnHpc.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "bonnHpc.openLog",
+        "title": "Open Log",
+        "icon": "$(file-text)"
+      },
+      {
+        "command": "bonnHpc.cancelJob",
+        "title": "Cancel Job",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "bonnHpc.quickSubmit",
+        "title": "Quick Submit",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "bonnHpc.refresh",
+          "when": "view == bonnHpcTree",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "bonnHpc.openLog",
+          "when": "view == bonnHpcTree && viewItem == slurmJob",
+          "group": "inline@1"
+        },
+        {
+          "command": "bonnHpc.cancelJob",
+          "when": "view == bonnHpcTree && viewItem == slurmJob",
+          "group": "inline@2"
+        }
+      ]
+    }
+  }
+}
